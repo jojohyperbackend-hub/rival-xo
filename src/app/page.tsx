@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useAnimation, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useRouter } from "next/navigation";
 
 const AI_STATUSES = [
@@ -32,7 +32,7 @@ export default function HomePage() {
     window.close();
   };
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -40,16 +40,16 @@ export default function HomePage() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 32 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
+      transition: { duration: 0.7, ease: "easeOut" },
     },
   };
 
-  const floatVariants = {
+  const floatVariants: Variants = {
     animate: {
       y: [-6, 6, -6],
       transition: { duration: 5, repeat: Infinity, ease: "easeInOut" },
@@ -136,7 +136,6 @@ export default function HomePage() {
                     whileHover={{ borderColor: "#00D4FF40", backgroundColor: "#00D4FF08" }}
                     transition={{ duration: 0.2 }}
                   >
-                    {/* Hover glow */}
                     <AnimatePresence>
                       {hoveredCell === i && !cell && (
                         <motion.div
@@ -182,7 +181,6 @@ export default function HomePage() {
           variants={itemVariants}
           className="flex items-center gap-3 bg-[#FFFFFF08] border border-[#FFFFFF08] rounded-full px-5 py-2.5 backdrop-blur-sm"
         >
-          {/* Pulse dot */}
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF4D6D] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF4D6D]" />
@@ -215,11 +213,9 @@ export default function HomePage() {
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2 }}
           >
-            {/* Glow layer */}
             <motion.div
               className="absolute inset-0 bg-[#00D4FF] opacity-0 group-hover:opacity-30 blur-xl transition-opacity duration-300"
             />
-            {/* Shimmer sweep */}
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 group-hover:opacity-20 -skew-x-12"
               animate={{ x: ["-100%", "200%"] }}
@@ -232,7 +228,7 @@ export default function HomePage() {
           <motion.button
             onClick={handleQuit}
             className="relative flex-1 py-4 px-8 rounded-xl font-bold text-base tracking-widest uppercase text-[#4A5568] bg-[#0D1117] border border-[#FFFFFF08] overflow-hidden group"
-            whileHover={{ scale: 1.02, borderColor: "#FF4D6D30" }}
+            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2 }}
           >
